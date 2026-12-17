@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEAM Rank Predictor 2027 – Marks vs Rank &amp; 5:3:2 Calculator</title>
+<meta name="description" content="Predict your KEAM 2027 rank with a 50:50 &amp; 5:3:2 formula calculator. Check KEAM marks vs rank 2027, normalized score and top Kerala engineering colleges.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0F4C81">
+<link rel="canonical" href="https://ashishkumre.github.io/keam-rank-predictor-2027/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KEAM Rank Predictor 2027 – Marks vs Rank &amp; 5:3:2 Calculator">
+<meta property="og:description" content="Estimate your KEAM 2027 rank from your normalized score and Plus Two 5:3:2 marks, then see Kerala engineering colleges you can target.">
+<meta property="og:url" content="https://ashishkumre.github.io/keam-rank-predictor-2027/">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4C81'/%3E%3Cpath d='M7 22a9 9 0 0 1 18 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* KEAM Rank Predictor 2027 - design system */
+:root {
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text: #0F172A;
+  --muted: #475569;
+  --primary: #0F4C81;
+  --primary-dark: #0B3A64;
+  --teal: #0D9488;
+  --safe: #15803D;
+  --safe-bg: #DCFCE7;
+  --mod: #B45309;
+  --mod-bg: #FEF3C7;
+  --amb: #1D4ED8;
+  --amb-bg: #DBEAFE;
+  --err: #B91C1C;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 14px rgba(15, 23, 42, .05);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.num, .rank, .g-num, dd, .tbl td.num, b, strong { font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { line-height: 1.25; margin: 0 0 .6em; color: var(--text); }
+h1 { font-size: clamp(1.6rem, 4.2vw, 2.4rem); letter-spacing: -.01em; }
+h2 { font-size: clamp(1.3rem, 3vw, 1.7rem); margin-top: 0; }
+h3 { font-size: 1.1rem; margin-top: 1.4em; }
+h4 { font-size: 1rem; margin-top: 1.4em; }
+.h-sm { font-size: 1.05rem; }
+p { margin: 0 0 1em; }
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+code { background: #EEF2F7; padding: 2px 6px; border-radius: 6px; font-size: .88em; word-break: break-word; }
+
+.wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.section { padding-top: 32px; padding-bottom: 8px; }
+.small { font-size: .875rem; color: var(--muted); }
+.muted { color: var(--muted); font-size: .85em; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--primary); color: #fff; padding: 8px 12px; z-index: 100; }
+.skip:focus { left: 8px; top: 8px; }
+.print-only { display: none; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 600; }
+.brand b { color: var(--primary); }
+.nav { display: none; gap: 18px; }
+.nav a { text-decoration: none; color: var(--muted); font-size: .92rem; padding: 6px 0; }
+.nav a:hover { color: var(--primary); }
+@media (min-width: 820px) { .nav { display: flex; } }
+
+/* Hero */
+.hero { background: linear-gradient(180deg, #EAF1F8 0%, var(--bg) 100%); padding: 24px 0 8px; border-bottom: 1px solid var(--border); }
+.crumbs { font-size: .85rem; color: var(--muted); margin-bottom: 10px; }
+.crumbs a { text-decoration: none; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 760px; }
+.pills { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0 0 16px; }
+.pills li { background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 4px 12px; font-size: .82rem; color: var(--primary); }
+
+/* Cards & forms */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin: 16px 0; }
+.card h3:first-child { margin-top: 0; }
+.field { display: block; margin-bottom: 14px; }
+.field > span { display: block; font-size: .88rem; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+input[type="number"], input[type="text"], select {
+  width: 100%; min-height: 44px; padding: 9px 12px; font: inherit; color: var(--text);
+  background: #fff; border: 1px solid #CBD5E1; border-radius: 8px;
+}
+input:focus-visible, select:focus-visible, button:focus-visible, summary:focus-visible, a:focus-visible {
+  outline: 3px solid rgba(15, 76, 129, .35); outline-offset: 2px;
+}
+.grid2, .grid3 { display: grid; gap: 0 14px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: repeat(3, 1fr); } }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 14px; font-size: .92rem; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 3px; accent-color: var(--primary); flex: none; }
+.hint { font-size: .85rem; color: var(--muted); margin: 4px 0 10px; }
+.error { color: var(--err); background: #FEE2E2; border: 1px solid #FCA5A5; padding: 10px 12px; border-radius: 8px; font-size: .92rem; }
+.error[hidden] { display: none; }
+
+/* Tabs */
+.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 14px; flex-wrap: wrap; }
+.tabs [role="tab"] {
+  min-height: 44px; padding: 8px 14px; font: inherit; font-size: .92rem; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; border-radius: 8px 8px 0 0;
+}
+.tabs [role="tab"][aria-selected="true"] { background: #fff; color: var(--primary); border-color: var(--border); box-shadow: 0 2px 0 #fff; }
+
+/* Buttons */
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.btn { min-height: 44px; padding: 10px 18px; font: inherit; font-weight: 600; border-radius: 8px; border: 1px solid transparent; cursor: pointer; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #fff; color: var(--primary); border-color: var(--primary); }
+.btn-secondary:hover { background: #EAF1F8; }
+.btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+.btn-ghost:hover { background: #F1F5F9; }
+.btn-wa { background: #128C7E; color: #fff; }
+.btn-wa:hover { background: #0E6F64; }
+
+/* Results */
+.results[hidden] { display: none; }
+.res-top { display: grid; gap: 16px; grid-template-columns: 1fr; align-items: center; }
+@media (min-width: 640px) { .res-top { grid-template-columns: 1fr 1fr; } }
+.gauge { margin: 0; text-align: center; }
+.gauge svg { width: 100%; max-width: 320px; height: auto; }
+.gauge figcaption { font-size: .85rem; color: var(--muted); }
+.g-num { font-size: 28px; font-weight: 700; fill: var(--primary); }
+.g-sub { font-size: 10px; fill: #64748B; }
+.g-tick { font-size: 9px; fill: #64748B; }
+.rank-box { background: #F1F5F9; border-radius: var(--radius); padding: 16px; }
+.rank-box p { margin: 0; }
+.rank-box .k { font-size: .85rem; color: var(--muted); }
+.rank { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 800; color: var(--primary); line-height: 1.2; margin: 4px 0 !important; }
+.mid { color: var(--teal); font-weight: 600; margin-bottom: 8px !important; }
+
+.stack { display: flex; height: 22px; background: #E2E8F0; border-radius: 999px; overflow: hidden; }
+.seg { display: block; height: 100%; transition: width .5s ease; }
+.seg-keam { background: var(--primary); }
+.seg-p2 { background: var(--teal); }
+.legend { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: .9rem; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 4px; }
+.dot-keam { background: var(--primary); }
+.dot-p2 { background: var(--teal); }
+
+.bd { margin: 0; }
+.bd > div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: .94rem; }
+.bd dt { color: var(--muted); }
+.bd dd { margin: 0; font-weight: 600; text-align: right; }
+.bd .total { border-bottom: 0; font-size: 1.05rem; }
+.bd .total dt, .bd .total dd { color: var(--primary); font-weight: 700; }
+.share { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+.notice { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius); padding: 12px 14px; font-size: .9rem; color: #78350F; margin: 16px 0; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; margin: 12px 0; }
+.tbl { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tbl th, .tbl td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.tbl thead th { background: #F1F5F9; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); white-space: nowrap; }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+.tbl td.num { text-align: right; white-space: nowrap; }
+.tag { font-size: .75rem; background: #EEF2F7; color: var(--muted); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.badge { display: inline-block; font-size: .78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.badge-safe { background: var(--safe-bg); color: var(--safe); }
+.badge-moderate { background: var(--mod-bg); color: var(--mod); }
+.badge-ambitious { background: var(--amb-bg); color: var(--amb); }
+
+@media (max-width: 639px) {
+  .stack-mobile thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .stack-mobile tr { display: block; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  .stack-mobile td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; text-align: right; }
+  .stack-mobile td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; flex: none; }
+  .stack-mobile td.num { text-align: right; }
+}
+
+/* Steps */
+.steps { display: grid; gap: 12px; }
+.step { display: flex; gap: 14px; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+.step h3 { margin: 0 0 4px; font-size: 1rem; }
+.step p { margin: 0; color: var(--muted); font-size: .95rem; }
+.step .n { flex: none; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff; display: grid; place-items: center; font-weight: 700; }
+
+/* FAQ */
+.faq details { background: #fff; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--primary); font-size: 1.3rem; line-height: 1; flex: none; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { padding: 0 16px 14px; margin: 0; color: var(--muted); }
+
+/* Ad slots: fixed height reserves space, so layout shift stays at 0.00 */
+.ad-slot {
+  display: flex; align-items: center; justify-content: center; position: relative;
+  min-height: 100px; margin: 24px 0; background: #F1F5F9; border: 1px dashed #CBD5E1; border-radius: 10px;
+  overflow: hidden; contain: layout paint;
+}
+.ad-label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #94A3B8; position: absolute; top: 6px; left: 10px; }
+@media (min-width: 768px) { .ad-slot { min-height: 250px; } }
+
+/* Legal & footer */
+.legal { display: grid; gap: 16px; padding-bottom: 32px; }
+@media (min-width: 760px) { .legal { grid-template-columns: 1fr 1fr; } }
+.legal article { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+.legal p { margin: 0; font-size: .92rem; color: var(--muted); }
+.site-footer { background: #0F172A; color: #CBD5E1; padding: 22px 0; font-size: .9rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: center; }
+.footer-inner p { margin: 0; }
+.footer-inner nav { display: flex; gap: 16px; flex-wrap: wrap; }
+.site-footer a { color: #E2E8F0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .seg, #gaugeArc { transition: none !important; }
+}
+
+/* Print: clean rank card, no navigation or ads */
+@media print {
+  body { background: #fff; font-size: 12pt; }
+  .site-header, .site-footer, .hero, .ad-slot, .notice, .no-print, .actions, form#calcForm,
+  #marks-vs-rank, #college-predictor, #how-it-works, #faq, .legal, .skip, #h-calc, #calculator > p { display: none !important; }
+  .print-only { display: block !important; }
+  .print-head { display: flex !important; justify-content: space-between; border-bottom: 2px solid #0F4C81; padding-bottom: 8px; margin-bottom: 12px; }
+  #calculator { padding: 0; }
+  .card, .results { box-shadow: none; border: 1px solid #94A3B8; break-inside: avoid; }
+  .results[hidden] { display: none !important; }
+  .seg-keam, .seg-p2, .dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* v2 additions */
+.topper { background: #F8FAFC; border: 1px dashed #CBD5E1; border-radius: 10px; padding: 12px 12px 0; margin-bottom: 14px; }
+.topper[hidden] { display: none; }
+.tbl tr.hl td { background: #EAF1F8; font-weight: 600; }
+.plan { background: #F1F5F9; border-radius: 10px; padding: 14px; margin-top: 4px; }
+.plan p { margin: 0 0 6px; }
+.plan ul { margin: 6px 0 0; padding-left: 18px; }
+.plan li { margin-bottom: 6px; }
+.src-list { font-size: .92rem; color: var(--muted); padding-left: 20px; }
+.src-list li { margin-bottom: 8px; }
+.prose { max-width: 760px; padding-top: 28px; padding-bottom: 36px; }
+.prose h1 { font-size: 1.7rem; }
+.prose h2 { font-size: 1.15rem; margin-top: 1.6em; }
+.prose li { margin-bottom: 6px; }
+
+</style>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "KEAM Rank Predictor 2027",
+  "url": "https://ashishkumre.github.io/keam-rank-predictor-2027/",
+  "description": "Free KEAM 2027 rank predictor and index score calculator using the 50:50 entrance and Plus Two 5:3:2 structure, with a marks vs rank estimate and Kerala engineering college predictor.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "All",
+  "inLanguage": "en-IN",
+  "browserRequirements": "Requires JavaScript",
+  "featureList": ["KEAM index score calculator", "Plus Two 5:3:2 weighted score", "Board-topper standardization option", "Marks vs rank estimate", "Target college score planner", "Shareable result link"],
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the KEAM 2027 engineering rank calculated?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The KEAM engineering rank list is prepared from a combined index score out of 600. It adds a normalized entrance score out of 300 to a Plus Two score out of 300, which is built from Mathematics, Physics and Chemistry marks in the ratio 5:3:2. Candidates are then arranged in descending order of this total." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the 5:3:2 formula for Plus Two marks in KEAM?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The 5:3:2 formula gives Mathematics 50%, Physics 30% and Chemistry 20% of the 300 marks reserved for the Plus Two component. In practice that is Maths out of 150, Physics out of 90 and Chemistry out of 60, which together make 300." }
+    },
+    {
+      "@type": "Question",
+      "name": "What does 50:50 weightage mean in KEAM?",
+      "acceptedAnswer": { "@type": "Answer", "text": "It means the entrance examination and the Plus Two marks carry equal weight in the combined index score. Each contributes up to 300 marks, so the total is out of 600." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the KEAM normalized score calculator work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "If you already know your normalized entrance score, enter it directly. If you only know your expected percentile or raw marks out of 600, the tool estimates a normalized score out of 300 using a piecewise linear curve. This is an approximation, because the real normalization depends on the difficulty of each exam session." }
+    },
+    {
+      "@type": "Question",
+      "name": "How are Plus Two marks standardized across boards in this tool?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CEE Kerala equalises Plus Two marks across boards so that CBSE, ISC and State Board students compete fairly. The 2025 method scaled each subject by the highest mark in the candidate's board, and the 2026 prospectus uses a revised equalisation formula that the Kerala High Court upheld. This tool offers a board-topper option, a simple board-wise estimate and an off switch, and always shows both the raw and the standardized score." }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is the KEAM marks vs rank 2027 prediction?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The tool interpolates between 25 score bands modelled on past-year trends and returns a range rather than a single rank. Real ranks move with paper difficulty, the number of candidates and board results, so treat the output as a planning guide and not a guarantee." }
+    },
+    {
+      "@type": "Question",
+      "name": "Which engineering colleges can I expect with my KEAM rank?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The college predictor compares your estimated rank band with indicative State Merit closing ranks for 26 Kerala colleges, including CET Trivandrum, GEC Thrissur, MEC Kochi and TKM Kollam. Category relaxation factors are applied, and matches are labelled Safe, Moderate or Ambitious." }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this KEAM rank predictor affiliated with CEE Kerala?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This is an independent statistical estimator and is not affiliated with the Commissioner for Entrance Examinations, Kerala. Always rely on the official rank list and notifications published at cee.kerala.gov.in." }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ashishkumre.github.io/" },
+    { "@type": "ListItem", "position": 2, "name": "KEAM Rank Predictor 2027", "item": "https://ashishkumre.github.io/keam-rank-predictor-2027/" }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="KEAM Rank Predictor 2027 home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0F4C81"/><path d="M7 22a9 9 0 0 1 18 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>KEAM Rank Predictor <b>2027</b></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#calculator">Calculator</a>
+      <a href="#marks-vs-rank">Marks vs Rank</a>
+      <a href="#college-predictor">Colleges</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">KEAM Rank Predictor 2027</span></nav>
+      <h1>KEAM Rank Predictor 2027 (Marks vs Rank &amp; Index Score Calculator)</h1>
+      <p class="lead">Enter your normalized entrance score and your Plus Two Maths, Physics and Chemistry marks. You get a combined score out of 600, an estimated rank range and a list of Kerala engineering colleges that fit, in seconds and with no sign-up.</p>
+      <ul class="pills">
+        <li>Free &amp; private: runs in your browser</li>
+        <li>5:3:2 Plus Two weightage</li>
+        <li>26 Kerala colleges</li>
+        <li>Target-score planner</li>
+        <li>Shareable result link</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-slot" id="ad-slot-top" aria-label="Advertisement"><span class="ad-label">Advertisement</span></aside>
+  </div>
+
+  <section class="wrap section" id="calculator" aria-labelledby="h-calc">
+    <h2 id="h-calc">KEAM 2027 Rank Calculator (50:50 &amp; 5:3:2 Formula)</h2>
+    <p>This KEAM index score calculator 2027 adds two halves of 300 marks each: your normalized KEAM entrance score and your Plus Two score weighted 5:3:2 across Mathematics, Physics and Chemistry. Fill in both parts and press <strong>Calculate my rank</strong>.</p>
+
+    <form id="calcForm" class="card" novalidate autocomplete="off">
+      <h3>Step 1 · Your KEAM entrance score</h3>
+      <div class="tabs" id="tablist" role="tablist" aria-label="Entrance score input mode">
+        <button type="button" role="tab" id="tab1" aria-controls="panel1" aria-selected="true">Direct normalized score</button>
+        <button type="button" role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">Estimate from percentile / raw marks</button>
+      </div>
+
+      <div id="panel1" role="tabpanel" aria-labelledby="tab1" class="panel">
+        <label class="field">
+          <span>KEAM normalized score (0–300, up to 2 decimals)</span>
+          <input type="number" id="keamScore" inputmode="decimal" min="0" max="300" step="0.01" placeholder="e.g. 245.50">
+        </label>
+      </div>
+
+      <div id="panel2" role="tabpanel" aria-labelledby="tab2" class="panel" hidden>
+        <div class="grid2">
+          <label class="field">
+            <span>I know my</span>
+            <select id="convType">
+              <option value="pct">Expected KEAM percentile</option>
+              <option value="raw">Raw CBT marks (out of 600)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span id="convValueLabel">Expected KEAM percentile (0–100)</span>
+            <input type="number" id="convValue" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 98.5">
+          </label>
+        </div>
+        <p class="hint" id="convOut" aria-live="polite"></p>
+        <p class="hint">The conversion uses a piecewise linear curve. It is an estimate, because real normalization depends on exam-session difficulty.</p>
+      </div>
+
+      <h3>Step 2 · Plus Two marks (KEAM Plus Two marks weightage 5:3:2)</h3>
+      <div class="grid3">
+        <label class="field"><span>Mathematics (0–100)</span><input type="number" id="maths" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 96"></label>
+        <label class="field"><span>Physics (0–100)</span><input type="number" id="physics" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 92"></label>
+        <label class="field"><span>Chemistry (0–100)</span><input type="number" id="chemistry" inputmode="decimal" min="0" max="100" step="0.01" placeholder="e.g. 90"></label>
+      </div>
+
+      <div class="grid2">
+        <label class="field"><span>Plus Two board</span><select id="board"></select></label>
+        <label class="field"><span>Reservation category</span><select id="category"></select></label>
+      </div>
+
+      <div class="grid2">
+        <label class="field">
+          <span>Plus Two standardization</span>
+          <select id="stdMode">
+            <option value="board">Estimate by board (default)</option>
+            <option value="topper">Board-topper method (mark ÷ board highest)</option>
+            <option value="off">Off (raw 5:3:2 only)</option>
+          </select>
+        </label>
+      </div>
+      <div id="topperBox" class="topper" hidden>
+        <p class="hint">Enter the highest mark scored in your board in each subject. Each subject is scaled as (your mark ÷ board highest) × weightage. Both raw and standardized scores are shown in the result.</p>
+        <div class="grid3">
+          <label class="field"><span>Maths board highest</span><input type="number" id="topM" inputmode="decimal" min="1" max="100" step="0.01" value="100"></label>
+          <label class="field"><span>Physics board highest</span><input type="number" id="topP" inputmode="decimal" min="1" max="100" step="0.01" value="100"></label>
+          <label class="field"><span>Chemistry board highest</span><input type="number" id="topC" inputmode="decimal" min="1" max="100" step="0.01" value="100"></label>
+        </div>
+      </div>
+
+      <p class="error" id="formError" role="alert" hidden></p>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Calculate my rank</button>
+        <button type="reset" class="btn btn-ghost">Reset</button>
+      </div>
+    </form>
+
+    <div id="results" class="card results" hidden aria-live="polite">
+      <div class="print-only print-head">
+        <strong>KEAM Rank Predictor 2027 – Result Card</strong>
+        <span id="printStamp"></span>
+      </div>
+      <h3>Your estimated result</h3>
+
+      <div class="res-top">
+        <figure class="gauge">
+          <svg id="gaugeSvg" viewBox="0 0 200 120" role="img" aria-label="Combined score gauge">
+            <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E2E8F0" stroke-width="16" stroke-linecap="round"/>
+            <path id="gaugeArc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#0D9488" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.33" stroke-dashoffset="251.33" style="transition:stroke-dashoffset .6s ease"/>
+            <text id="gaugeText" x="100" y="88" text-anchor="middle" class="g-num">0.00</text>
+            <text x="100" y="108" text-anchor="middle" class="g-sub">out of 600</text>
+            <text x="20" y="118" text-anchor="middle" class="g-tick">0</text>
+            <text x="180" y="118" text-anchor="middle" class="g-tick">600</text>
+          </svg>
+          <figcaption>Combined index score</figcaption>
+        </figure>
+
+        <div class="rank-box">
+          <p class="k">Estimated KEAM rank range</p>
+          <p class="rank" id="resRank">–</p>
+          <p class="mid" id="resMid">–</p>
+          <p class="k">Category: <strong id="resCat">SM</strong></p>
+        </div>
+      </div>
+
+      <h4>Score split: KEAM vs Plus Two</h4>
+      <div class="stack" role="img" aria-label="Stacked bar comparing KEAM score and Plus Two score">
+        <span class="seg seg-keam" id="barKeam" style="width:0"></span>
+        <span class="seg seg-p2" id="barP2" style="width:0"></span>
+      </div>
+      <ul class="legend">
+        <li><i class="dot dot-keam"></i> KEAM score: <b id="legKeam">–</b></li>
+        <li><i class="dot dot-p2"></i> Plus Two 5:3:2 score: <b id="legP2">–</b></li>
+      </ul>
+
+      <h4>Calculation breakdown</h4>
+      <dl class="bd">
+        <div><dt>Maths (50%)</dt><dd id="bdM">–</dd></div>
+        <div><dt>Physics (30%)</dt><dd id="bdP">–</dd></div>
+        <div><dt>Chemistry (20%)</dt><dd id="bdC">–</dd></div>
+        <div><dt>Raw 5:3:2 Plus Two score</dt><dd id="bdRaw">–</dd></div>
+        <div><dt>Standardization adjustment</dt><dd id="bdAdj">–</dd></div>
+        <div><dt>Standardized Plus Two score</dt><dd id="bdStd">–</dd></div>
+        <div><dt>KEAM normalized score</dt><dd id="bdKeam">–</dd></div>
+        <div class="total"><dt>Combined index score</dt><dd id="bdTotal">–</dd></div>
+      </dl>
+
+      <h4>What if your KEAM score changes?</h4>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th scope="col">Change</th><th scope="col">Combined score</th><th scope="col">Estimated rank</th></tr></thead>
+          <tbody id="whatIfBody"></tbody>
+        </table>
+      </div>
+
+      <div class="share no-print">
+        <label class="field">
+          <span>Shareable link (auto-fills this calculator)</span>
+          <input type="text" id="shareLink" readonly>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-wa" id="btnWhatsapp">Share on WhatsApp</button>
+          <button type="button" class="btn btn-secondary" id="btnCopy">Copy result</button>
+          <button type="button" class="btn btn-secondary" id="btnCopyLink">Copy link</button>
+          <button type="button" class="btn btn-ghost" id="btnPrint">Print / Save PDF</button>
+        </div>
+      </div>
+      <p class="small print-only">Independent statistical estimate. Not affiliated with CEE Kerala (cee.kerala.gov.in). Official rank list prevails.</p>
+    </div>
+
+    <div class="notice" role="note" id="disclaimer-box">
+      <strong>Please note:</strong> this is an independent statistical estimator and is <em>not</em> affiliated with, endorsed by or connected to the Commissioner for Entrance Examinations, Kerala (<a href="https://cee.kerala.gov.in" rel="noopener nofollow" target="_blank">cee.kerala.gov.in</a>). Results are estimates based on modelled trends. Always rely on official notifications and the published rank list for decisions.
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-slot" id="ad-slot-mid" aria-label="Advertisement"><span class="ad-label">Advertisement</span></aside>
+  </div>
+
+  <section class="wrap section" id="marks-vs-rank" aria-labelledby="h-trend">
+    <h2 id="h-trend">KEAM Marks vs Rank 2027 (Expected CEE Kerala Trend)</h2>
+    <p>The table below is the 25-band model behind the calculator. Your exact score sits between two bands and is linearly interpolated, so a one-mark change moves the rank range smoothly instead of jumping between buckets. Use it as a quick KEAM percentile to rank 2027 cross-check, remembering that higher scores sit in a very thin slice of the rank list.</p>
+    <div class="table-wrap">
+      <table class="tbl" id="trendTable">
+        <caption class="sr">Combined score out of 600 and estimated KEAM 2027 rank range</caption>
+        <thead><tr><th scope="col">Combined score</th><th scope="col">Estimated rank range</th></tr></thead>
+        <tbody id="trendBody"></tbody>
+      </table>
+    </div>
+    <p class="small">Modelled from publicly discussed past-year patterns for the CEE Kerala KEAM 2027 expected cutoff. Actual ranks vary with paper difficulty, board results and the number of candidates.</p>
+    <h3>Why KEAM rank predictors give different answers</h3>
+    <p>Published estimates for the same score often disagree. For a combined score of about 350 out of 600, one coaching-centre guide places the rank at roughly 10,000–12,000, while a large portal's broad band runs from about 20,001 to 50,000. Differences come from the year of data used, whether the table is for the combined score or the entrance score alone, and how wide the band is. This tool keeps the base 600-mark scale, publishes the exact formula and shows a range so you can judge the uncertainty yourself.</p>
+    <p class="small">Compared pages: <a href="https://brilliantpala.org/blog/keam-2026-score-normalization-expected-ranks/" rel="noopener nofollow" target="_blank">Brilliantpala guide</a> and <a href="https://engineering.careers360.com/articles/keam-2026-marks-vs-rank-out-of-600" rel="noopener nofollow" target="_blank">Careers360 marks vs rank</a>.</p>
+    <noscript><p class="error">Enable JavaScript to see the interactive tables and calculator.</p></noscript>
+  </section>
+
+  <section class="wrap section" id="college-predictor" aria-labelledby="h-college">
+    <h2 id="h-college">KEAM College Predictor 2027: Top Kerala Engineering Cutoffs</h2>
+    <p>After you calculate your score, this predictor compares your rank band with indicative State Merit closing ranks and scales them for your category. Matches are grouped as <span class="badge badge-safe">Safe Match</span>, <span class="badge badge-moderate">Moderate Chance</span> and <span class="badge badge-ambitious">Ambitious</span>. Closing ranks are approximations of past trends, so a CET Trivandrum cutoff 2027 estimate here is a guide, not an allotment promise.</p>
+
+    <div class="card">
+      <div class="grid3">
+        <label class="field"><span>Branch</span><select id="fBranch"></select></label>
+        <label class="field"><span>College type</span>
+          <select id="fType">
+            <option value="all">All types</option>
+            <option value="Government">Government</option>
+            <option value="Aided">Aided</option>
+            <option value="Private">Private</option>
+          </select>
+        </label>
+        <label class="field"><span>Chance</span>
+          <select id="fChance">
+            <option value="all">All matches</option>
+            <option value="safe">Safe Match</option>
+            <option value="moderate">Moderate Chance</option>
+            <option value="ambitious">Ambitious</option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" id="collegeHint" aria-live="polite">Calculate your score in the calculator above to see matching colleges.</p>
+      <div class="table-wrap">
+        <table class="tbl stack-mobile">
+          <thead><tr><th scope="col">College</th><th scope="col">Type</th><th scope="col">Branch</th><th scope="col">Est. closing rank</th><th scope="col">Chance</th></tr></thead>
+          <tbody id="collegeOut"></tbody>
+        </table>
+      </div>
+      <div class="actions"><button type="button" class="btn btn-secondary" id="showMoreBtn" hidden>Show all matches</button></div>
+    </div>
+
+    <h3>Target-score planner: what score do I need?</h3>
+    <p>Pick a college and branch. The planner turns its estimated closing rank (for the category chosen in the calculator) into the combined score you need, and, once you have calculated your result, the KEAM normalized score still required.</p>
+    <div class="card">
+      <div class="grid2">
+        <label class="field"><span>Target college</span><select id="tCollege"></select></label>
+        <label class="field"><span>Target branch</span><select id="tBranch"></select></label>
+      </div>
+      <div class="plan" id="planOut" aria-live="polite"></div>
+    </div>
+
+    <h3>Indicative State Merit closing ranks by branch</h3>
+    <p class="small">Reference table behind the predictor (SM category, approximate, based on past trends).</p>
+    <div class="table-wrap">
+      <table class="tbl stack-mobile">
+        <thead><tr><th scope="col">College</th><th scope="col">Type</th><th scope="col">CSE</th><th scope="col">ECE</th><th scope="col">EEE</th><th scope="col">Mechanical</th><th scope="col">Civil</th></tr></thead>
+        <tbody id="cutoffBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how-it-works" aria-labelledby="h-how">
+    <h2 id="h-how">How KEAM 2027 Normalization &amp; 5:3:2 Score Works</h2>
+    <p>The KEAM engineering rank list is built on a combined index score out of 600. Half of it comes from the entrance examination and half from your Plus Two marks, which is the 50:50 structure students often hear about.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>Entrance score (300)</h3><p>Raw marks from the computer-based test are normalized so that candidates who wrote different sessions are compared fairly. The result is a KEAM normalized score out of 300. This KEAM normalized score calculator accepts it directly or estimates it from your percentile or raw marks.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Plus Two score (300) with 5:3:2</h3><p>Mathematics is scaled to 150, Physics to 90 and Chemistry to 60. For example, 96 in Maths, 92 in Physics and 90 in Chemistry gives 144 + 82.8 + 54 = 280.8 out of 300.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>Board standardization</h3><p>Plus Two marks from different boards are standardized before ranking. Our optional estimate shows the raw and the standardized score side by side so you can see its effect, or turn it off entirely.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h3>Rank from the combined total</h3><p>Entrance plus standardized Plus Two gives your index score. Candidates are placed in descending order, which produces the KEAM engineering rank list 2027. Our model maps the total to a rank range by interpolation.</p></div></div>
+    </div>
+    <p class="small">Formula used here: <code>total = keamNormalized + standardizedPlusTwo</code>, where <code>rawPlusTwo = maths/100×150 + physics/100×90 + chemistry/100×60</code>. In the board-topper option each subject uses <code>min(1, mark ÷ board highest) × weightage</code>.</p>
+    <h3>Methodology &amp; sources</h3>
+    <ul class="src-list">
+      <li>Structure (300 entrance + 300 Plus Two, Maths 150 / Physics 90 / Chemistry 60) follows the published CEE Kerala approach described on <a href="https://cee.kerala.gov.in" rel="noopener nofollow" target="_blank">cee.kerala.gov.in</a> and in public explainers such as <a href="https://www.onmanorama.com/career-and-campus/top-news/2025/07/01/keam-mark-normalisation-rank-list-weightage.html" rel="noopener nofollow" target="_blank">Onmanorama's KEAM normalisation report</a>.</li>
+      <li>The 2026 board-equalisation formula was upheld by the Kerala High Court (<a href="https://www.barandbench.com/news/kerala-high-court-upholds-new-keam-2026-rank-list-formula-for-equalising-cbse-icse-and-state-board-marks" rel="noopener nofollow" target="_blank">Bar &amp; Bench report</a>). Its full formula is in the official prospectus, so this tool's standardization is an estimate.</li>
+      <li>Rank bands are modelled from public 2025 and 2026 discussions of score vs rank. Several college closing ranks follow published 2026 expected ranges; the rest are modelled.</li>
+      <li>Another KEAM calculator worth checking: <a href="https://keamrankpredictor.in/" rel="noopener" target="_blank">KEAM Rank Predictor – Index Score Calculator + College Check</a>, which lets you compare an official State Merit Rank with published closing ranks.</li>
+      <li>Last updated: <span id="lastUpdated">17 December 2026</span>. Update this data each year after the official rank list and allotments are published.</li>
+    </ul>
+  </section>
+
+  <section class="wrap section" id="faq" aria-labelledby="h-faq">
+    <h2 id="h-faq">KEAM 2027 Rank Predictor FAQs</h2>
+    <div class="faq">
+      <details><summary>How is the KEAM 2027 engineering rank calculated?</summary><p>The KEAM engineering rank list is prepared from a combined index score out of 600. It adds a normalized entrance score out of 300 to a Plus Two score out of 300, which is built from Mathematics, Physics and Chemistry marks in the ratio 5:3:2. Candidates are then arranged in descending order of this total.</p></details>
+      <details><summary>What is the 5:3:2 formula for Plus Two marks in KEAM?</summary><p>The 5:3:2 formula gives Mathematics 50%, Physics 30% and Chemistry 20% of the 300 marks reserved for the Plus Two component. In practice that is Maths out of 150, Physics out of 90 and Chemistry out of 60, which together make 300.</p></details>
+      <details><summary>What does 50:50 weightage mean in KEAM?</summary><p>It means the entrance examination and the Plus Two marks carry equal weight in the combined index score. Each contributes up to 300 marks, so the total is out of 600.</p></details>
+      <details><summary>How does the KEAM normalized score calculator work?</summary><p>If you already know your normalized entrance score, enter it directly. If you only know your expected percentile or raw marks out of 600, the tool estimates a normalized score out of 300 using a piecewise linear curve. This is an approximation, because the real normalization depends on the difficulty of each exam session.</p></details>
+      <details><summary>How are Plus Two marks standardized across boards in this tool?</summary><p>CEE Kerala equalises Plus Two marks across boards so that CBSE, ISC and State Board students compete fairly. The 2025 method scaled each subject by the highest mark in the candidate's board, and the 2026 prospectus uses a revised equalisation formula that the Kerala High Court upheld. This tool offers a board-topper option, a simple board-wise estimate and an off switch, and always shows both the raw and the standardized score.</p></details>
+      <details><summary>How accurate is the KEAM marks vs rank 2027 prediction?</summary><p>The tool interpolates between 25 score bands modelled on past-year trends and returns a range rather than a single rank. Real ranks move with paper difficulty, the number of candidates and board results, so treat the output as a planning guide and not a guarantee.</p></details>
+      <details><summary>Which engineering colleges can I expect with my KEAM rank?</summary><p>The college predictor compares your estimated rank band with indicative State Merit closing ranks for 26 Kerala colleges, including CET Trivandrum, GEC Thrissur, MEC Kochi and TKM Kollam. Category relaxation factors are applied, and matches are labelled Safe, Moderate or Ambitious.</p></details>
+      <details><summary>Is this KEAM rank predictor affiliated with CEE Kerala?</summary><p>No. This is an independent statistical estimator and is not affiliated with the Commissioner for Entrance Examinations, Kerala. Always rely on the official rank list and notifications published at cee.kerala.gov.in.</p></details>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <aside class="ad-slot" id="ad-slot-bottom" aria-label="Advertisement"><span class="ad-label">Advertisement</span></aside>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; <span id="year">2026</span> KEAM Rank Predictor 2027. Independent estimator, not affiliated with CEE Kerala.</p>
+    <nav aria-label="Footer"><a href="about.html">About</a> <a href="privacy-policy.html">Privacy Policy</a> <a href="disclaimer.html">Disclaimer</a> <a href="contact.html">Contact</a> <a href="https://keamrankpredictor.in/" rel="noopener" target="_blank">KEAM Rank Predictor</a></nav>
+  </div>
+</footer>
+
+<script>
+/*! KEAM Rank Predictor 2027 - data layer
+ *  All figures are independent statistical estimates. Rank bands blend publicly
+ *  discussed 2025/2026 trends; college closing ranks for CET, MEC, GEC Thrissur,
+ *  GEC Barton Hill, GEC Kannur and GEC Idukki (CSE) follow published 2026 expected
+ *  ranges, the rest are modelled. NOT official CEE Kerala data.
+ */
+window.KEAM_DATA = (function () {
+  'use strict';
+
+  var lastUpdated = '17 December 2026';
+
+  /* ---- 25-tier Combined Score (out of 600) -> Rank band, sorted high to low ---- */
+  var tiers = [
+    { score: 595, minRank: 1,     maxRank: 3 },
+    { score: 590, minRank: 2,     maxRank: 6 },
+    { score: 585, minRank: 4,     maxRank: 12 },
+    { score: 580, minRank: 8,     maxRank: 25 },
+    { score: 570, minRank: 30,    maxRank: 90 },
+    { score: 560, minRank: 70,    maxRank: 180 },
+    { score: 550, minRank: 120,   maxRank: 300 },
+    { score: 540, minRank: 200,   maxRank: 450 },
+    { score: 520, minRank: 400,   maxRank: 900 },
+    { score: 500, minRank: 700,   maxRank: 1500 },
+    { score: 475, minRank: 1000,  maxRank: 2200 },
+    { score: 450, minRank: 2000,  maxRank: 3200 },
+    { score: 425, minRank: 3500,  maxRank: 4800 },
+    { score: 400, minRank: 5000,  maxRank: 6500 },
+    { score: 380, minRank: 7000,  maxRank: 8500 },
+    { score: 365, minRank: 8500,  maxRank: 10500 },
+    { score: 350, minRank: 10000, maxRank: 12500 },
+    { score: 335, minRank: 12500, maxRank: 15500 },
+    { score: 320, minRank: 15500, maxRank: 19500 },
+    { score: 300, minRank: 20000, maxRank: 25500 },
+    { score: 275, minRank: 27000, maxRank: 33000 },
+    { score: 250, minRank: 34000, maxRank: 41000 },
+    { score: 225, minRank: 41000, maxRank: 48000 },
+    { score: 200, minRank: 50000, maxRank: 57000 },
+    { score: 120, minRank: 55000, maxRank: 62000 }
+  ];
+
+  /* ---- Raw CBT marks (0-600) -> estimated normalized score (0-300) ---- */
+  var rawCurve = [
+    [0, 0], [100, 20], [200, 60], [300, 110], [400, 165],
+    [480, 215], [540, 255], [580, 285], [600, 300]
+  ];
+
+  /* ---- Percentile (0-100) -> estimated normalized score (0-300); 100 percentile is about 286 in 2026 ---- */
+  var pctCurve = [
+    [0, 10], [20, 50], [40, 80], [60, 110], [80, 145],
+    [90, 175], [95, 200], [99, 240], [99.9, 270], [100, 286]
+  ];
+
+  /* ---- Board-wise standardization ESTIMATE: delta = min + (max - min) * (rawPlusTwo / 300) ---- */
+  var boards = {
+    dhse:  { label: 'Kerala DHSE',          min: 0, max: 0 },
+    cbse:  { label: 'CBSE',                 min: 4, max: 8 },
+    isc:   { label: 'ISC / CISCE',          min: 5, max: 9 },
+    other: { label: 'State Boards (Other)', min: 0, max: 3 },
+    nios:  { label: 'NIOS',                 min: 3, max: 6 }
+  };
+
+  /* ---- Category relaxation factors applied to State Merit closing ranks ---- */
+  var categories = [
+    { code: 'SM', label: 'SM – State Merit',          factor: 1.00 },
+    { code: 'EZ', label: 'EZ – Ezhava',               factor: 1.55 },
+    { code: 'MU', label: 'MU – Muslim',               factor: 2.10 },
+    { code: 'LA', label: 'LA – Latin Catholic',       factor: 1.90 },
+    { code: 'BH', label: 'BH – Other Backward Hindu', factor: 2.60 },
+    { code: 'BX', label: 'BX – Backward Christian',   factor: 2.40 },
+    { code: 'DV', label: 'DV – Dheevara',             factor: 2.30 },
+    { code: 'VK', label: 'VK – Viswakarma',           factor: 2.40 },
+    { code: 'KN', label: 'KN – Kusavan',              factor: 2.70 },
+    { code: 'KU', label: 'KU – Kudumbi',              factor: 3.00 },
+    { code: 'SC', label: 'SC – Scheduled Caste',      factor: 3.60 },
+    { code: 'ST', label: 'ST – Scheduled Tribe',      factor: 5.20 },
+    { code: 'EW', label: 'EW – EWS',                  factor: 1.25 }
+  ];
+
+  /* ---- Colleges: indicative State Merit closing ranks (CSE, ECE, EEE, Mechanical, Civil) ---- */
+  function c(name, city, type, cse, ece, eee, me, ce) {
+    return { name: name, city: city, type: type, cse: cse, ece: ece, eee: eee, me: me, ce: ce };
+  }
+  var colleges = [
+    c('College of Engineering Trivandrum (CET)',        'Thiruvananthapuram', 'Government', 300, 800, 1500, 2100, 2600),
+    c('Model Engineering College (MEC) Kochi',          'Thrikkakara',        'Government', 550, 1300, 2300, 3100, 4000),
+    c('Government Engineering College Thrissur',        'Thrissur',           'Government', 850, 1700, 2900, 3800, 5000),
+    c('Government Engineering College Barton Hill',     'Thiruvananthapuram', 'Government', 1100, 2300, 3800, 4900, 6500),
+    c('TKM College of Engineering',                     'Kollam',             'Aided',      1500, 3000, 4800, 6000, 7600),
+    c('Rajiv Gandhi Institute of Technology (RIT)',     'Kottayam',           'Government', 1300, 2700, 4200, 5200, 7000),
+    c('College of Engineering Attingal',                'Attingal',           'Government', 1500, 2900, 4500, 5800, 7600),
+    c('Government Engineering College Kozhikode',       'Kozhikode',          'Government', 1500, 2800, 4400, 5600, 7400),
+    c('Government Engineering College Kannur',          'Kannur',             'Government', 1700, 3200, 5000, 6300, 8400),
+    c('SCT College of Engineering',                     'Thiruvananthapuram', 'Government', 1700, 3200, 4800, 6000, 7800),
+    c('College of Engineering Chengannur',              'Chengannur',         'Government', 1900, 3400, 5200, 6500, 8600),
+    c('Government Engineering College Idukki',          'Painavu',            'Government', 2200, 4200, 6500, 8000, 10500),
+    c('MA College of Engineering',                      'Kothamangalam',      'Aided',      2300, 4100, 6300, 7800, 10200),
+    c('NSS College of Engineering',                     'Palakkad',           'Aided',      2800, 4800, 7000, 8600, 11200),
+    c('Government Engineering College Palakkad',        'Sreekrishnapuram',   'Government', 3000, 5200, 7600, 9300, 12200),
+    c('Rajagiri School of Engineering & Technology',    'Kakkanad',           'Private',    3100, 5700, 8800, 11300, 14800),
+    c('College of Engineering Adoor',                   'Adoor',              'Government', 3500, 5800, 8500, 10500, 13500),
+    c('Mar Baselios College of Engineering',            'Thiruvananthapuram', 'Private',    4400, 7400, 10800, 13300, 16800),
+    c('Federal Institute of Science & Technology (FISAT)', 'Angamaly',        'Private',    5800, 9200, 13500, 17500, 21500),
+    c('Government Engineering College Wayanad',         'Mananthavady',       'Government', 6500, 9800, 13500, 16500, 21000),
+    c('Saintgits College of Engineering',               'Kottayam',           'Private',    6800, 10800, 15500, 19500, 25500),
+    c('Amal Jyothi College of Engineering',             'Kanjirappally',      'Private',    7500, 11800, 16800, 20800, 26500),
+    c('Toc H Institute of Science & Technology',        'Arakkunnam',         'Private',    8800, 13200, 18000, 22500, 28000),
+    c('Muthoot Institute of Technology & Science',      'Puthencruz',         'Private',    9200, 13500, 18500, 23500, 29000),
+    c('Viswajyothi College of Engineering & Technology', 'Muvattupuzha',      'Private',    10500, 15500, 21000, 26000, 32000),
+    c('Albertian Institute of Science & Technology',    'Kalamassery',        'Private',    12500, 18000, 24000, 29500, 36000)
+  ];
+
+  return {
+    lastUpdated: lastUpdated,
+    tiers: tiers,
+    rawCurve: rawCurve,
+    pctCurve: pctCurve,
+    boards: boards,
+    categories: categories,
+    colleges: colleges
+  };
+})();
+
+</script>
+<script>
+/*! KEAM Rank Predictor 2027 - calculation engine and UI logic (vanilla ES6, zero dependencies) */
+(function () {
+  'use strict';
+
+  var D = window.KEAM_DATA;
+  var BRANCHES = [['cse', 'CSE'], ['ece', 'ECE'], ['eee', 'EEE'], ['me', 'Mechanical'], ['ce', 'Civil']];
+  var GAUGE_LEN = 251.33; /* length of the semicircle path (pi * 80) */
+  var activeTab = 1;
+  var last = null;
+  var showAll = false;
+
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function r2(n) { return Math.round(n * 100) / 100; }
+  function fmt(n) { return Math.round(n).toLocaleString('en-IN'); }
+  function num(v) {
+    if (v === null || v === undefined || String(v).trim() === '') { return null; }
+    var n = Number(v);
+    return isFinite(n) ? n : null;
+  }
+
+  /* piecewise linear curve lookup; points sorted ascending by x */
+  function curve(points, x) {
+    if (x <= points[0][0]) { return points[0][1]; }
+    var end = points[points.length - 1];
+    if (x >= end[0]) { return end[1]; }
+    for (var i = 0; i < points.length - 1; i++) {
+      var a = points[i], b = points[i + 1];
+      if (x >= a[0] && x <= b[0]) {
+        return a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0]));
+      }
+    }
+    return end[1];
+  }
+
+  function roundRank(n) {
+    if (n < 100) { return Math.max(1, Math.round(n)); }
+    if (n < 1000) { return Math.round(n / 5) * 5; }
+    return Math.round(n / 10) * 10;
+  }
+
+  /* 25-tier linear interpolation: combined score (0-600) -> rank band */
+  function rankRange(score) {
+    var T = D.tiers, i, min, max;
+    var top = T[0], bottom = T[T.length - 1];
+    if (score >= top.score) {
+      min = top.minRank; max = top.maxRank;
+    } else if (score <= bottom.score) {
+      min = bottom.minRank; max = bottom.maxRank;
+    } else {
+      for (i = 0; i < T.length - 1; i++) {
+        if (score <= T[i].score && score > T[i + 1].score) { break; }
+      }
+      var a = T[i], b = T[i + 1];
+      var t = (a.score - score) / (a.score - b.score);
+      min = a.minRank + t * (b.minRank - a.minRank);
+      max = a.maxRank + t * (b.maxRank - a.maxRank);
+    }
+    var rmin = roundRank(min), rmax = Math.max(roundRank(max), rmin);
+    return {
+      min: rmin,
+      max: rmax,
+      mid: roundRank((min + max) / 2),
+      below: score < bottom.score
+    };
+  }
+
+  function categoryFactor(code) {
+    for (var i = 0; i < D.categories.length; i++) {
+      if (D.categories[i].code === code) { return D.categories[i].factor; }
+    }
+    return 1;
+  }
+
+  /* ---------- form helpers ---------- */
+  function showError(msg) {
+    var el = $('formError');
+    el.textContent = msg;
+    el.hidden = false;
+    return null;
+  }
+  function clearError() { var el = $('formError'); el.textContent = ''; el.hidden = true; }
+
+  function populateSelects() {
+    var b = $('board'), cat = $('category'), key;
+    for (key in D.boards) {
+      if (Object.prototype.hasOwnProperty.call(D.boards, key)) {
+        b.appendChild(new Option(D.boards[key].label, key));
+      }
+    }
+    D.categories.forEach(function (c) { cat.appendChild(new Option(c.label, c.code)); });
+    var fb = $('fBranch');
+    fb.appendChild(new Option('All branches', 'all'));
+    BRANCHES.forEach(function (br) { fb.appendChild(new Option(br[1], br[0])); });
+    fb.value = 'cse';
+    var tc = $('tCollege'), tb = $('tBranch');
+    D.colleges.forEach(function (col, i) { tc.appendChild(new Option(col.name, String(i))); });
+    BRANCHES.forEach(function (br) { tb.appendChild(new Option(br[1], br[0])); });
+    tb.value = 'cse';
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(n) {
+    activeTab = n;
+    [1, 2].forEach(function (i) {
+      var tab = $('tab' + i), panel = $('panel' + i);
+      var on = (i === n);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panel.hidden = !on;
+    });
+  }
+
+  function updateConvLabels() {
+    var pct = $('convType').value === 'pct';
+    $('convValueLabel').textContent = pct ? 'Expected KEAM percentile (0–100)' : 'Raw CBT marks (0–600)';
+    $('convValue').max = pct ? '100' : '600';
+    $('convValue').step = pct ? '0.01' : '0.25';
+  }
+
+  /* ---------- core calculation ---------- */
+  function compute(opts) {
+    clearError();
+    var keam, conv = null;
+
+    if (activeTab === 1) {
+      keam = num($('keamScore').value);
+      if (keam === null || keam < 0 || keam > 300) {
+        return showError('Enter your KEAM normalized score as a number between 0 and 300.');
+      }
+    } else {
+      var ct = $('convType').value;
+      var cv = num($('convValue').value);
+      var cmax = ct === 'pct' ? 100 : 600;
+      if (cv === null || cv < 0 || cv > cmax) {
+        return showError('Enter a ' + (ct === 'pct' ? 'percentile between 0 and 100.' : 'raw score between 0 and 600.'));
+      }
+      keam = interpEstimate(ct, cv);
+      conv = { type: ct, value: cv };
+      $('convOut').textContent = 'Estimated normalized score: ' + keam.toFixed(2) + ' / 300';
+    }
+    keam = r2(clamp(keam, 0, 300));
+
+    var m = num($('maths').value), p = num($('physics').value), c = num($('chemistry').value);
+    if (m === null || p === null || c === null || m < 0 || m > 100 || p < 0 || p > 100 || c < 0 || c > 100) {
+      return showError('Enter Plus Two marks for Mathematics, Physics and Chemistry, each between 0 and 100.');
+    }
+
+    var board = $('board').value;
+    var cat = $('category').value;
+    var mode = $('stdMode').value;
+    var tops = { m: 100, p: 100, c: 100 };
+
+    var mW = (m / 100) * 150;
+    var pW = (p / 100) * 90;
+    var cW = (c / 100) * 60;
+    var raw = mW + pW + cW;
+    var bd = D.boards[board];
+    var standardized = raw;
+    if (mode === 'board') {
+      standardized = Math.min(300, raw + bd.min + (bd.max - bd.min) * (raw / 300));
+    } else if (mode === 'topper') {
+      var tm = num($('topM').value), tp = num($('topP').value), tc = num($('topC').value);
+      if (tm === null || tp === null || tc === null || tm <= 0 || tp <= 0 || tc <= 0 || tm > 100 || tp > 100 || tc > 100) {
+        return showError('Enter the highest mark in your board (1–100) for Maths, Physics and Chemistry, or choose another standardization option.');
+      }
+      tops = { m: tm, p: tp, c: tc };
+      standardized = Math.min(300, Math.min(1, m / tm) * 150 + Math.min(1, p / tp) * 90 + Math.min(1, c / tc) * 60);
+    }
+    var delta = standardized - raw;
+
+    var total = r2(keam + standardized);
+    var rr = rankRange(total);
+
+    last = {
+      keam: keam, m: m, p: p, c: c, board: board, cat: cat, mode: mode, tops: tops, conv: conv,
+      mW: mW, pW: pW, cW: cW, raw: raw, delta: delta, standardized: standardized,
+      total: total, rank: rr
+    };
+    render();
+    updateUrl();
+    if (!opts || !opts.silent) {
+      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    return last;
+  }
+
+  function interpEstimate(type, value) {
+    return curve(type === 'pct' ? D.pctCurve : D.rawCurve, value);
+  }
+
+  /* ---------- rendering ---------- */
+  function render() {
+    var r = last;
+    $('results').hidden = false;
+
+    var frac = clamp(r.total / 600, 0, 1);
+    $('gaugeArc').style.strokeDashoffset = String(GAUGE_LEN * (1 - frac));
+    $('gaugeText').textContent = r.total.toFixed(2);
+    $('gaugeSvg').setAttribute('aria-label', 'Combined score ' + r.total.toFixed(2) + ' out of 600');
+
+    $('resRank').textContent = r.rank.below
+      ? 'Beyond ' + fmt(r.rank.max)
+      : fmt(r.rank.min) + ' – ' + fmt(r.rank.max);
+    $('resMid').textContent = r.rank.below ? 'Below the modelled range' : '≈ ' + fmt(r.rank.mid) + ' (midpoint)';
+    $('resCat').textContent = r.cat;
+
+    $('barKeam').style.width = (r.keam / 600 * 100) + '%';
+    $('barP2').style.width = (r.standardized / 600 * 100) + '%';
+    $('legKeam').textContent = r.keam.toFixed(2) + ' / 300';
+    $('legP2').textContent = r.standardized.toFixed(2) + ' / 300';
+
+    $('bdM').textContent = r.mW.toFixed(2) + ' / 150';
+    $('bdP').textContent = r.pW.toFixed(2) + ' / 90';
+    $('bdC').textContent = r.cW.toFixed(2) + ' / 60';
+    $('bdRaw').textContent = r.raw.toFixed(2) + ' / 300';
+    var modeTxt = r.mode === 'topper' ? 'board-topper method' : (r.mode === 'board' ? D.boards[r.board].label + ' estimate' : 'off');
+    $('bdAdj').textContent = (r.delta >= 0 ? '+' : '') + r.delta.toFixed(2) + ' (' + modeTxt + ')';
+    $('bdStd').textContent = r.standardized.toFixed(2) + ' / 300';
+    $('bdKeam').textContent = r.keam.toFixed(2) + ' / 300';
+    $('bdTotal').textContent = r.total.toFixed(2) + ' / 600';
+
+    $('printStamp').textContent = 'Generated on ' + new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+    $('shareLink').value = shareUrl();
+
+    showAll = false;
+    renderColleges();
+    renderWhatIf();
+    renderPlanner();
+  }
+
+  /* ---------- what-if table ---------- */
+  function renderWhatIf() {
+    var offs = [-20, -10, -5, 0, 5, 10, 20], h = '';
+    offs.forEach(function (o) {
+      var s = clamp(last.total + o, 0, 600);
+      var rr = rankRange(s);
+      h += '<tr' + (o === 0 ? ' class="hl"' : '') + '><td class="num">' + (o > 0 ? '+' : '') + o + ' marks</td><td class="num">' +
+        s.toFixed(2) + '</td><td class="num">' + (rr.below ? 'Beyond ' + fmt(rr.max) : fmt(rr.min) + ' – ' + fmt(rr.max)) + '</td></tr>';
+    });
+    $('whatIfBody').innerHTML = h;
+  }
+
+  /* ---------- target-score planner ---------- */
+  function scoreForRank(rank, key) {
+    for (var s = 120; s <= 600; s += 0.1) {
+      if (rankRange(s)[key] <= rank) { return Math.round(s * 10) / 10; }
+    }
+    return null;
+  }
+
+  function branchLabel(key) {
+    for (var i = 0; i < BRANCHES.length; i++) { if (BRANCHES[i][0] === key) { return BRANCHES[i][1]; } }
+    return key;
+  }
+
+  function renderPlanner() {
+    var out = $('planOut');
+    var col = D.colleges[parseInt($('tCollege').value, 10)];
+    var br = $('tBranch').value;
+    var cat = $('category').value;
+    var closing = Math.round(col[br] * categoryFactor(cat) / 10) * 10;
+    var safe = scoreForRank(closing, 'max');
+    var even = scoreForRank(closing, 'mid');
+    var html = '<p><strong>' + esc(col.name) + ' · ' + esc(branchLabel(br)) + ' · ' + esc(cat) + '</strong><br>Estimated closing rank: <b>' + fmt(closing) + '</b></p><ul>';
+    html += '<li>Score for an even chance: <b>' + (even === null ? 'above 600 (not reachable in this model)' : even.toFixed(1) + ' / 600') + '</b></li>';
+    html += '<li>Score for a safe chance: <b>' + (safe === null ? 'above 600 (not reachable in this model)' : safe.toFixed(1) + ' / 600') + '</b></li>';
+    if (last) {
+      [['even chance', even], ['safe chance', safe]].forEach(function (pair) {
+        if (pair[1] === null) { return; }
+        var need = pair[1] - last.standardized;
+        var txt;
+        if (need <= 0) { txt = 'your Plus Two score alone already covers it'; }
+        else if (need > 300) { txt = 'not reachable with your current Plus Two score'; }
+        else { txt = 'about <b>' + need.toFixed(1) + ' / 300</b>'; }
+        html += '<li>KEAM normalized score needed for ' + pair[0] + ' (with your Plus Two score of ' + last.standardized.toFixed(1) + '): ' + txt + '</li>';
+      });
+    } else {
+      html += '<li>Calculate your result above to also see the KEAM normalized score you would need.</li>';
+    }
+    html += '</ul>';
+    out.innerHTML = html;
+  }
+
+  function syncTopperBox() {
+    $('topperBox').hidden = $('stdMode').value !== 'topper';
+  }
+
+  /* ---------- college predictor ---------- */
+  function chanceOf(rank, closing) {
+    if (rank.max <= closing) { return 'safe'; }
+    if (rank.mid <= closing) { return 'moderate'; }
+    if (rank.min <= closing * 1.2) { return 'ambitious'; }
+    return null;
+  }
+  var CHANCE_LABEL = { safe: 'Safe Match', moderate: 'Moderate Chance', ambitious: 'Ambitious' };
+  var CHANCE_ORDER = { safe: 0, moderate: 1, ambitious: 2 };
+
+  function renderColleges() {
+    var out = $('collegeOut');
+    var hint = $('collegeHint');
+    if (!last) {
+      out.innerHTML = '';
+      hint.hidden = false;
+      hint.textContent = 'Calculate your score in the calculator above to see matching colleges.';
+      $('showMoreBtn').hidden = true;
+      return;
+    }
+    var branch = $('fBranch').value;
+    var type = $('fType').value;
+    var chance = $('fChance').value;
+    var factor = categoryFactor(last.cat);
+    var rows = [];
+
+    D.colleges.forEach(function (col) {
+      if (type !== 'all' && col.type !== type) { return; }
+      BRANCHES.forEach(function (br) {
+        if (branch !== 'all' && branch !== br[0]) { return; }
+        var closing = Math.round(col[br[0]] * factor / 10) * 10;
+        var ch = chanceOf(last.rank, closing);
+        if (!ch) { return; }
+        if (chance !== 'all' && chance !== ch) { return; }
+        rows.push({ name: col.name, city: col.city, type: col.type, branch: br[1], closing: closing, chance: ch });
+      });
+    });
+
+    rows.sort(function (a, b) {
+      return CHANCE_ORDER[a.chance] - CHANCE_ORDER[b.chance] || a.closing - b.closing;
+    });
+
+    var LIMIT = 40;
+    var shown = showAll ? rows : rows.slice(0, LIMIT);
+    var html = '';
+    shown.forEach(function (r) {
+      html += '<tr><td data-label="College"><strong>' + esc(r.name) + '</strong><br><span class="muted">' + esc(r.city) +
+        '</span></td><td data-label="Type"><span class="tag">' + esc(r.type) + '</span></td><td data-label="Branch">' + esc(r.branch) +
+        '</td><td data-label="Est. closing rank (' + esc(last.cat) + ')" class="num">' + fmt(r.closing) +
+        '</td><td data-label="Chance"><span class="badge badge-' + r.chance + '">' + CHANCE_LABEL[r.chance] + '</span></td></tr>';
+    });
+    out.innerHTML = html;
+
+    if (rows.length === 0) {
+      hint.hidden = false;
+      hint.textContent = 'No colleges match these filters for your estimated rank. Try another branch or type, check later allotment rounds, or consider other institutions and programmes.';
+    } else {
+      hint.hidden = false;
+      hint.textContent = rows.length + ' college-branch matches for estimated rank ' +
+        (last.rank.below ? 'beyond ' + fmt(last.rank.max) : fmt(last.rank.min) + ' – ' + fmt(last.rank.max)) +
+        ' in category ' + last.cat + '.';
+    }
+    $('showMoreBtn').hidden = showAll || rows.length <= LIMIT;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+
+  /* ---------- static tables (marks vs rank, college cutoffs) ---------- */
+  function renderStaticTables() {
+    var t = '';
+    D.tiers.forEach(function (tier) {
+      t += '<tr><td class="num">' + tier.score + ' / 600</td><td class="num">' + fmt(tier.minRank) + ' – ' + fmt(tier.maxRank) + '</td></tr>';
+    });
+    $('trendBody').innerHTML = t;
+
+    var c = '';
+    D.colleges.forEach(function (col) {
+      c += '<tr><td data-label="College"><strong>' + esc(col.name) + '</strong><br><span class="muted">' + esc(col.city) +
+        '</span></td><td data-label="Type"><span class="tag">' + esc(col.type) + '</span></td>';
+      BRANCHES.forEach(function (br) {
+        c += '<td data-label="' + br[1] + '" class="num">' + fmt(col[br[0]]) + '</td>';
+      });
+      c += '</tr>';
+    });
+    $('cutoffBody').innerHTML = c;
+  }
+
+  /* ---------- URL state sharing ---------- */
+  function queryString() {
+    if (!last) { return ''; }
+    var q = new URLSearchParams();
+    q.set('keam', last.keam.toFixed(2));
+    q.set('m', String(last.m));
+    q.set('p', String(last.p));
+    q.set('c', String(last.c));
+    q.set('board', last.board);
+    q.set('cat', last.cat);
+    q.set('std', last.mode);
+    if (last.mode === 'topper') { q.set('tm', String(last.tops.m)); q.set('tp', String(last.tops.p)); q.set('tc', String(last.tops.c)); }
+    if (last.conv) { q.set('ct', last.conv.type); q.set('cv', String(last.conv.value)); }
+    return q.toString();
+  }
+  function shareUrl() {
+    return window.location.origin + window.location.pathname + '?' + queryString();
+  }
+  function updateUrl() {
+    try { window.history.replaceState(null, '', '?' + queryString()); } catch (e) { /* file:// or sandbox */ }
+  }
+
+  function loadFromUrl() {
+    var q;
+    try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
+    if (!q.has('m') || !q.has('p') || !q.has('c')) { return; }
+    $('maths').value = q.get('m');
+    $('physics').value = q.get('p');
+    $('chemistry').value = q.get('c');
+    if (q.has('board') && D.boards[q.get('board')]) { $('board').value = q.get('board'); }
+    if (q.has('cat')) {
+      var cat = q.get('cat').toUpperCase();
+      if (categoryFactor(cat) && $('category').querySelector('option[value="' + cat + '"]')) { $('category').value = cat; }
+    }
+    var sm = q.get('std');
+    sm = sm === '0' ? 'off' : (sm === 'topper' || sm === 'off' ? sm : 'board');
+    $('stdMode').value = sm;
+    if (sm === 'topper') {
+      $('topM').value = q.get('tm') || '100';
+      $('topP').value = q.get('tp') || '100';
+      $('topC').value = q.get('tc') || '100';
+    }
+    syncTopperBox();
+    if (q.has('ct') && q.has('cv') && (q.get('ct') === 'pct' || q.get('ct') === 'raw')) {
+      $('convType').value = q.get('ct');
+      updateConvLabels();
+      $('convValue').value = q.get('cv');
+      setTab(2);
+    } else if (q.has('keam')) {
+      $('keamScore').value = q.get('keam');
+      setTab(1);
+    } else {
+      return;
+    }
+    compute({ silent: true });
+  }
+
+  /* ---------- share / copy / print ---------- */
+  function resultText() {
+    var rankTxt = last.rank.below ? 'beyond ' + fmt(last.rank.max) : fmt(last.rank.min) + ' – ' + fmt(last.rank.max);
+    return 'KEAM Rank Predictor 2027\nCombined score: ' + last.total.toFixed(2) + ' / 600\n' +
+      '(KEAM ' + last.keam.toFixed(2) + ' + Plus Two ' + last.standardized.toFixed(2) + ')\n' +
+      'Estimated rank: ' + rankTxt + ' (' + last.cat + ')\nCheck yours: ' + shareUrl();
+  }
+
+  function flash(btn, msg) {
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = msg;
+    window.setTimeout(function () { btn.textContent = old; }, 1800);
+  }
+
+  function copyText(text, btn) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      flash(btn, ok ? 'Copied!' : 'Press Ctrl+C');
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function () { flash(btn, 'Copied!'); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    populateSelects();
+    renderStaticTables();
+    updateConvLabels();
+    setTab(1);
+
+    $('tab1').addEventListener('click', function () { setTab(1); });
+    $('tab2').addEventListener('click', function () { setTab(2); });
+    $('tablist').addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        var n = activeTab === 1 ? 2 : 1;
+        setTab(n);
+        $('tab' + n).focus();
+        e.preventDefault();
+      }
+    });
+    $('convType').addEventListener('change', function () { updateConvLabels(); $('convOut').textContent = ''; });
+
+    $('calcForm').addEventListener('submit', function (e) { e.preventDefault(); compute(); });
+    $('calcForm').addEventListener('reset', function () {
+      window.setTimeout(function () {
+        last = null;
+        $('results').hidden = true;
+        $('convOut').textContent = '';
+        $('stdMode').value = 'board';
+        syncTopperBox();
+        updateConvLabels();
+        clearError();
+        try { window.history.replaceState(null, '', window.location.pathname); } catch (e) { /* ignore */ }
+        renderColleges();
+        renderPlanner();
+      }, 0);
+    });
+
+    $('stdMode').addEventListener('change', syncTopperBox);
+    ['tCollege', 'tBranch', 'category'].forEach(function (id) { $(id).addEventListener('change', renderPlanner); });
+    ['fBranch', 'fType', 'fChance'].forEach(function (id) {
+      $(id).addEventListener('change', function () { showAll = false; renderColleges(); });
+    });
+    $('showMoreBtn').addEventListener('click', function () { showAll = true; renderColleges(); });
+
+    $('btnWhatsapp').addEventListener('click', function () {
+      if (!last) { return; }
+      window.open('https://wa.me/?text=' + encodeURIComponent(resultText()), '_blank', 'noopener');
+    });
+    $('btnCopy').addEventListener('click', function () { if (last) { copyText(resultText(), $('btnCopy')); } });
+    $('btnCopyLink').addEventListener('click', function () { if (last) { copyText(shareUrl(), $('btnCopyLink')); } });
+    $('btnPrint').addEventListener('click', function () { if (last) { window.print(); } });
+
+    /* FAQ accordion: one open at a time */
+    var items = document.querySelectorAll('.faq details');
+    Array.prototype.forEach.call(items, function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) {
+          Array.prototype.forEach.call(items, function (o) { if (o !== d) { o.open = false; } });
+        }
+      });
+    });
+
+    var yr = $('year');
+    if (yr) { yr.textContent = String(new Date().getFullYear()); }
+
+    renderColleges();
+    renderPlanner();
+    loadFromUrl();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+</script>
+</body>
+</html>
